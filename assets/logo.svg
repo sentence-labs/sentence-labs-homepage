@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 660 590" role="img" aria-label="Sentence Labs">
-  <rect x="-80" y="-80" width="660" height="590" fill="#0B0B0B"/>
-  <g fill="#F4F1EA">
+  <rect x="-80" y="-80" width="660" height="590" fill="#030303"/>
+  <g fill="#EDEAE3">
     <rect x="0" y="0" width="292" height="60"/>
     <rect x="0" y="0" width="60" height="108"/>
     <rect x="0" y="108" width="200" height="60"/>

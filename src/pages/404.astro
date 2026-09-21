@@ -1,4 +1,7 @@
 ---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
 
 const title = '404 — Sentence Labs';
@@ -11,18 +14,87 @@ const title = '404 — Sentence Labs';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#030303" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0A0A08" />
   </head>
   <body>
-    <main>
-      <img class="mark" src="/logo.svg" alt="" width="56" height="56" />
-      <h1>404</h1>
-      <p>That page doesn't exist.</p>
-      <a class="contact" href="/">Back to home</a>
+    <main class="sl-wrap sl-404">
+      <svg class="sl-404__mark" viewBox="0 0 500 430" fill="currentColor" aria-hidden="true">
+        <rect x="0" y="0" width="292" height="60" />
+        <rect x="0" y="0" width="60" height="108" />
+        <rect x="0" y="108" width="200" height="60" />
+        <rect x="140" y="108" width="60" height="322" />
+        <rect x="0" y="284" width="60" height="146" />
+        <rect x="0" y="356" width="200" height="74" />
+        <rect x="232" y="108" width="60" height="322" />
+        <rect x="232" y="356" width="176" height="74" />
+        <circle cx="451" cy="387" r="26" />
+      </svg>
+      <span class="sl-eyebrow">404</span>
+      <h1 class="sl-h1">That page moved on.</h1>
+      <p class="sl-body sl-404__body">Nothing is here. The live product is at present-tense.io.</p>
+      <div class="sl-404__ctas">
+        <a class="sl-btn" href="/">Back to Sentence Labs</a>
+        <a class="sl-link" href="https://present-tense.io">present-tense.io</a>
+      </div>
     </main>
 
-    <footer>Sentence Labs Private Limited &middot; &copy; 2026</footer>
+    <footer class="sl-footer">
+      <div class="sl-wrap sl-footer__row">
+        <span class="sl-footer__legal">Sentence Labs &middot; &copy; 2026</span>
+      </div>
+    </footer>
   </body>
 </html>
+
+<style>
+  .sl-404 {
+    flex: 1;
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    padding-block: clamp(64px, 10vw, 120px);
+  }
+  .sl-404__mark {
+    width: 40px;
+    height: auto;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .sl-404 .sl-h1 {
+    max-width: 16ch;
+  }
+  .sl-404__body {
+    max-width: 44ch;
+  }
+  .sl-404__ctas {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .sl-footer {
+    margin-top: 0;
+    border-top: 1px solid var(--mood-line);
+    padding-block: 32px;
+  }
+  .sl-footer__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    flex-wrap: wrap;
+  }
+  .sl-footer__legal {
+    font-size: 14px;
+    color: var(--mood-muted);
+  }
+</style>

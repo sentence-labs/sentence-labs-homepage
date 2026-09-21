@@ -4,4 +4,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://sentence-labs.com',
   integrations: [sitemap()],
+  trailingSlash: 'never',
 });

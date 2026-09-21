@@ -1,30 +1,52 @@
 ---
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/space-grotesk/500.css';
-import '@fontsource/space-grotesk/600.css';
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 
 const site = Astro.site ?? new URL('https://sentence-labs.com');
 const url = new URL(Astro.url.pathname, site).href;
 const title = 'Sentence Labs';
 const description =
-  'An applied research lab building infrastructure for real-time, structured interaction.';
+  'Sentence Labs is an independent studio based in India, working on infrastructure for real-time, structured interaction.';
 const ogImage = new URL('/og.png', site).href;
+
+const work = [
+  {
+    title: 'Structured state',
+    body: 'We work with state, not pixels. Each receiver rebuilds the result locally, so what people read stays text and the wire carries only what changed.',
+  },
+  {
+    title: 'Relay, not record',
+    body: 'Our systems pass the present moment and keep nothing after it. There is nothing held against the future, and nothing to replay.',
+  },
+  {
+    title: 'Minimal by default',
+    body: 'We collect the least we can. Input is masked before it leaves the browser, analytics are cookieless, and we do not sell data.',
+  },
+];
+
+const studio = [
+  'We are a small team, and we stay close to the problem instead of the roadmap.',
+  'We keep the work honest and the data minimal, and we say what changes.',
+  'During the beta we ship quickly. Features may move or break, and what is free now may be priced later.',
+];
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Sentence Labs" />
     <link rel="canonical" href={url} />
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0A0A08" />
+    <meta name="theme-color" content="#030303" />
 
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
@@ -39,21 +61,12 @@ const ogImage = new URL('/og.png', site).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sentence Labs — an applied research lab building infrastructure for real-time, structured interaction." />
+    <meta property="og:image:alt" content="Sentence Labs — infrastructure for real-time, structured interaction." />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'Sentence Labs',
-      url: site.href,
-      description,
-      publisher: { '@type': 'Organization', name: 'Sentence Labs', url: site.href },
-    })} />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       '@context': 'https://schema.org',
@@ -63,18 +76,375 @@ const ogImage = new URL('/og.png', site).href;
       logo: new URL('/logo.svg', site).href,
       email: 'hi@sentence-labs.com',
       description,
+      address: { '@type': 'PostalAddress', addressCountry: 'IN' },
     })} />
-
-
   </head>
   <body>
-    <main>
-      <img class="mark" src="/logo.svg" alt="Sentence Labs" width="56" height="56" />
-      <h1>Sentence Labs</h1>
-      <p>{description}</p>
-      <a class="contact" href="mailto:hi@sentence-labs.com">hi@sentence-labs.com</a>
+    <a class="sl-skip" href="#main">Skip to content</a>
+
+    <header class="sl-nav">
+      <a class="sl-nav__brand" href="/" aria-label="Sentence Labs home">
+        <svg class="sl-nav__mark" viewBox="0 0 500 430" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="0" width="292" height="60" />
+          <rect x="0" y="0" width="60" height="108" />
+          <rect x="0" y="108" width="200" height="60" />
+          <rect x="140" y="108" width="60" height="322" />
+          <rect x="0" y="284" width="60" height="146" />
+          <rect x="0" y="356" width="200" height="74" />
+          <rect x="232" y="108" width="60" height="322" />
+          <rect x="232" y="356" width="176" height="74" />
+          <circle cx="451" cy="387" r="26" />
+        </svg>
+        <span class="sl-nav__name">Sentence Labs</span>
+      </a>
+      <nav class="sl-nav__links" aria-label="Primary">
+        <a href="#work">What we work on</a>
+        <a href="#contact">Contact</a>
+        <a class="sl-btn sl-btn--sm" href="mailto:hi@sentence-labs.com">Get in touch</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="sl-wrap sl-hero">
+        <span class="sl-eyebrow">Applied research lab &middot; India</span>
+        <h1 class="sl-h1">Infrastructure for real-time, structured interaction.</h1>
+        <p class="sl-lede">
+          Sentence Labs is an independent studio. We design and build the systems layer that lets products exchange
+          structured state live, reliably, and at scale.
+        </p>
+        <div class="sl-hero__ctas">
+          <a class="sl-btn" href="mailto:hi@sentence-labs.com">Get in touch</a>
+          <a class="sl-btn sl-btn--ghost" href="#work">What we work on</a>
+        </div>
+      </section>
+
+      <!-- Work -->
+      <section class="sl-wrap sl-section" id="work">
+        <div class="sl-section__head">
+          <span class="sl-eyebrow">The lab</span>
+          <h2 class="sl-h2">Live interaction, carried as state.</h2>
+        </div>
+        <p class="sl-lede sl-lede--wide">
+          Most live interaction still travels as pixels, or as a loose stream of events with no structure. We work on
+          the layer beneath that: representations that let two programs hold the same structured state as it changes —
+          cheap enough for a crowded venue network, precise enough to act on.
+        </p>
+        <ul class="sl-grid3">
+          {work.map((w) => (
+            <li>
+              <h3 class="sl-h3">{w.title}</h3>
+              <p class="sl-body">{w.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Studio -->
+      <section class="sl-wrap sl-section" id="studio">
+        <div class="sl-split">
+          <div class="sl-section__head">
+            <span class="sl-eyebrow">The studio</span>
+            <h2 class="sl-h2">Small, and honest about it.</h2>
+          </div>
+          <ul class="sl-list">
+            {studio.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Products -->
+      <section class="sl-wrap sl-section" id="products">
+        <div class="sl-section__head">
+          <span class="sl-eyebrow">What we ship</span>
+          <h2 class="sl-h2">Our first product.</h2>
+        </div>
+        <article class="sl-product">
+          <div class="sl-product__head">
+            <h3 class="sl-product__name">Present Tense</h3>
+            <span class="sl-chip sl-chip--live"><span class="sl-dot sl-dot--pulse"></span>Invite-only beta</span>
+          </div>
+          <p class="sl-body sl-product__body">
+            Present Tense delivers a presenter's live browser session to an audience as structured state, so every
+            viewer reconstructs crisp, real text instead of watching video.
+          </p>
+          <a class="sl-link" href="https://present-tense.io">present-tense.io</a>
+        </article>
+      </section>
+
+      <!-- Contact -->
+      <section class="sl-wrap sl-section" id="contact">
+        <div class="sl-contact">
+          <div>
+            <span class="sl-eyebrow">Contact</span>
+            <h2 class="sl-h2">Get in touch.</h2>
+          </div>
+          <div class="sl-contact__body">
+            <p class="sl-body">
+              For company, research, and general enquiries, write to us. For product support, use the routes on
+              Present Tense's own site.
+            </p>
+            <a class="sl-btn" href="mailto:hi@sentence-labs.com">hi@sentence-labs.com</a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <footer>Sentence Labs Private Limited &middot; &copy; 2026</footer>
+    <footer class="sl-footer">
+      <div class="sl-wrap sl-footer__row">
+        <span class="sl-footer__legal">Sentence Labs &middot; &copy; 2026</span>
+        <nav class="sl-footer__links" aria-label="Footer">
+          <a href="#work">What we work on</a>
+          <a href="https://present-tense.io">Present Tense</a>
+          <a href="mailto:hi@sentence-labs.com">Email</a>
+        </nav>
+      </div>
+    </footer>
   </body>
 </html>
+
+<style>
+  /* ---------- nav ---------- */
+  .sl-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 72px;
+    padding-inline: var(--sl-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--mood-line);
+    background: color-mix(in srgb, var(--mood-canvas) 86%, transparent);
+    backdrop-filter: var(--sl-glass);
+    -webkit-backdrop-filter: var(--sl-glass);
+  }
+  .sl-nav__brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--mood-ink);
+    text-decoration: none;
+  }
+  .sl-nav__mark {
+    width: 22px;
+    height: auto;
+    display: block;
+  }
+  .sl-nav__name {
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .sl-nav__links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    font-size: 15px;
+  }
+  .sl-nav__links a:not(.sl-btn) {
+    color: var(--mood-muted);
+    text-decoration: none;
+  }
+  .sl-nav__links a:not(.sl-btn):hover {
+    color: var(--mood-ink);
+  }
+  .sl-btn--sm {
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 15px;
+  }
+
+  /* ---------- hero ---------- */
+  .sl-hero {
+    padding-top: clamp(72px, 9vw, 128px);
+    padding-bottom: clamp(24px, 4vw, 48px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .sl-hero .sl-h1 {
+    max-width: 17ch;
+  }
+  .sl-hero__ctas {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  /* ---------- section ---------- */
+  .sl-section {
+    padding-top: var(--sl-section);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .sl-section__head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sl-lede--wide {
+    max-width: 760px;
+  }
+
+  .sl-grid3 {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 48px;
+  }
+  .sl-grid3 li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 24px;
+    border-top: 1px solid var(--mood-line);
+  }
+
+  /* ---------- studio ---------- */
+  .sl-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 32px 80px;
+    align-items: start;
+  }
+  .sl-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid var(--mood-line);
+  }
+  .sl-list li {
+    padding: 20px 0;
+    border-top: 1px solid var(--mood-line);
+    font-size: 17px;
+    line-height: 27px;
+    color: var(--mood-muted);
+  }
+
+  /* ---------- product ---------- */
+  .sl-product {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: clamp(28px, 4vw, 48px);
+    border: 1px solid var(--mood-line);
+    border-radius: var(--sl-radius-lg);
+    background: var(--mood-surface);
+  }
+  .sl-product__head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .sl-product__name {
+    margin: 0;
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 500;
+  }
+  .sl-product__body {
+    max-width: 62ch;
+    color: color-mix(in srgb, var(--mood-ink) 72%, var(--mood-canvas));
+  }
+
+  /* ---------- contact ---------- */
+  .sl-contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 80px;
+    align-items: start;
+    padding: clamp(28px, 4vw, 56px);
+    border: 1px solid var(--mood-line);
+    border-radius: var(--sl-radius-lg);
+    background: var(--mood-surface);
+  }
+  .sl-contact > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .sl-contact__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  /* ---------- footer ---------- */
+  .sl-footer {
+    margin-top: clamp(80px, 10vw, 140px);
+    border-top: 1px solid var(--mood-line);
+    padding-block: 32px;
+  }
+  .sl-footer__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 32px;
+    flex-wrap: wrap;
+  }
+  .sl-footer__legal {
+    font-size: 14px;
+    color: var(--mood-muted);
+  }
+  .sl-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    font-size: 14px;
+  }
+  .sl-footer__links a {
+    color: var(--mood-muted);
+    text-decoration: none;
+  }
+  .sl-footer__links a:hover {
+    color: var(--mood-ink);
+  }
+
+  /* ---------- signals ---------- */
+  .sl-dot--pulse {
+    animation: sl-pulse 1.6s ease-out infinite;
+  }
+  @keyframes sl-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(245 165 36 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 7px rgb(245 165 36 / 0);
+    }
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 900px) {
+    .sl-nav__links a:not(.sl-btn) {
+      display: none;
+    }
+    .sl-grid3,
+    .sl-split,
+    .sl-contact {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .sl-hero .sl-h1 {
+      max-width: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sl-dot--pulse {
+      animation: none;
+    }
+  }
+</style>

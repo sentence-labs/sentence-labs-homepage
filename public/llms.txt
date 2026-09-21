@@ -2,14 +2,20 @@
 
 > An applied research lab building infrastructure for real-time, structured interaction.
 
-Sentence Labs Private Limited is an applied research lab. We design and build
-infrastructure for real-time, structured interaction — the systems layer that
-lets products exchange structured state live, reliably, and at scale.
+Sentence Labs is an independent studio based in India. We design and build the
+systems layer that lets products exchange structured state live, reliably, and
+at scale.
 
 ## Contact
 
 - [hi@sentence-labs.com](mailto:hi@sentence-labs.com)
 
+## Products
+
+- [Present Tense](https://present-tense.io/): Our first product. It delivers a
+  presenter's live browser session to an audience as structured state, so every
+  viewer reconstructs crisp, real text instead of watching video.
+
 ## Site
 
-- [Home](https://sentence-labs.com/): Company overview and contact details.
+- [Home](https://sentence-labs.com/): Company overview, Present Tense, and contact details.
