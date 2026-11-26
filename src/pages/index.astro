@@ -157,8 +157,19 @@ const studio = [
       <section class="sl-wrap sl-section" id="products">
         <div class="sl-section__head">
           <span class="sl-eyebrow">What we ship</span>
-          <h2 class="sl-h2">Our first product.</h2>
+          <h2 class="sl-h2">Our products.</h2>
         </div>
+        <article class="sl-product">
+          <div class="sl-product__head">
+            <h3 class="sl-product__name">Popsule</h3>
+            <span class="sl-chip sl-chip--synced"><span class="sl-dot"></span>In development</span>
+          </div>
+          <p class="sl-body sl-product__body">
+            Popsule turns a plain request to your assistant into small personal apps that run on your phone, offline,
+            with widgets and reminders. Each capsule is one file, made on request and gone when you are done.
+          </p>
+          <a class="sl-link" href="https://popsule.app">popsule.app</a>
+        </article>
         <article class="sl-product">
           <div class="sl-product__head">
             <h3 class="sl-product__name">Present Tense</h3>
@@ -181,8 +192,8 @@ const studio = [
           </div>
           <div class="sl-contact__body">
             <p class="sl-body">
-              For company, research, and general enquiries, write to us. For product support, use the routes on
-              Present Tense's own site.
+              For company, research, and general enquiries, write to us. For product support, use the routes on each
+              product's own site.
             </p>
             <a class="sl-btn" href="mailto:hi@sentence-labs.com">hi@sentence-labs.com</a>
           </div>
@@ -195,6 +206,7 @@ const studio = [
         <span class="sl-footer__legal">Sentence Labs &middot; &copy; 2026</span>
         <nav class="sl-footer__links" aria-label="Footer">
           <a href="#work">What we work on</a>
+          <a href="https://popsule.app">Popsule</a>
           <a href="https://present-tense.io">Present Tense</a>
           <a href="mailto:hi@sentence-labs.com">Email</a>
         </nav>
@@ -339,6 +351,9 @@ const studio = [
     border: 1px solid var(--mood-line);
     border-radius: var(--sl-radius-lg);
     background: var(--mood-surface);
+  }
+  .sl-product + .sl-product {
+    margin-top: 16px;
   }
   .sl-product__head {
     display: flex;
