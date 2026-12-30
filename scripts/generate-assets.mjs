@@ -1,38 +1,15 @@
 import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
+import { noodle } from '../src/lib/marks.mjs';
 
 const mark = 'assets/logo.svg';
-
-const ogSvg = Buffer.from(`
-<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="#030303"/>
-  <g transform="translate(501, 125) scale(0.3)">
-    <rect x="-80" y="-80" width="660" height="590" fill="#030303"/>
-    <g fill="#EDEAE3">
-      <rect x="0" y="0" width="292" height="60"/>
-      <rect x="0" y="0" width="60" height="108"/>
-      <rect x="0" y="108" width="200" height="60"/>
-      <rect x="140" y="108" width="60" height="322"/>
-      <rect x="0" y="284" width="60" height="146"/>
-      <rect x="0" y="356" width="200" height="74"/>
-      <rect x="232" y="108" width="60" height="322"/>
-      <rect x="232" y="356" width="176" height="74"/>
-      <circle cx="451" cy="387" r="26"/>
-    </g>
-  </g>
-  <text x="600" y="420" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="600" font-size="72" fill="#EDEAE3">Sentence Labs</text>
-  <text x="600" y="490" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#8A8780">An applied research lab building infrastructure</text>
-  <text x="600" y="535" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#8A8780">for real-time, structured interaction.</text>
+// The share card: the noodle logo, centred by eye on the letters and the egg together.
+const og = Buffer.from(`<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <g transform="translate(301 72) scale(1.16)">${noodle().replace(/ class="[^"]*"| style="[^"]*"| pathLength="1"/g, '')}</g>
 </svg>`);
 
-await mkdir('public', { recursive: true });
-await sharp(ogSvg).png().toFile('public/og.png');
-await sharp(mark, { density: 300 })
-  .resize(180, 180, { fit: 'contain', background: '#030303' })
-  .png()
-  .toFile('public/apple-touch-icon.png');
-await sharp(mark, { density: 300 })
-  .resize(48, 48, { fit: 'contain', background: '#030303' })
-  .png()
-  .toFile('public/favicon.png');
+await sharp(og).png().toFile('public/og.png');
+for (const [size, file] of [[180, 'apple-touch-icon'], [48, 'favicon']]) {
+  await sharp(mark, { density: 300 }).resize(size, size, { fit: 'contain', background: '#030303' }).png().toFile(`public/${file}.png`);
+}
 console.log('wrote public/og.png, public/apple-touch-icon.png, public/favicon.png');

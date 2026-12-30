@@ -1,21 +1,14 @@
 # Sentence Labs
 
-> An applied research lab building infrastructure for real-time, structured interaction.
+> Sentence Labs makes software that starts as a sentence. Its product is Popsule.
 
-Sentence Labs is an independent studio based in India. We design and build the
-systems layer that lets products exchange structured state live, reliably, and
-at scale.
+## Product
 
-## Contact
+- [Popsule](https://popsule.app/): where the small apps your AI makes for you live. You ask Claude, ChatGPT or Grok for an app, and it arrives on your phone as a capsule. Capsules work offline, can have widgets and reminders, and go away after seven unused days unless you keep them.
 
-- [hi@sentence-labs.com](mailto:hi@sentence-labs.com)
+## Company
 
-## Products
-
-- [Present Tense](https://present-tense.io/): Our first product. It delivers a
-  presenter's live browser session to an audience as structured state, so every
-  viewer reconstructs crisp, real text instead of watching video.
-
-## Site
-
-- [Home](https://sentence-labs.com/): Company overview, Present Tense, and contact details.
+- Legal name: Sentence Labs Private Limited
+- CIN: U58202KA2026PTC233943
+- Registered office: 08, 2nd Floor, Lakshmi Nivasa, R.M.V. Extension II Stage, Bangalore North, Bangalore 560094, Karnataka, India
+- Email: [hi@sentence-labs.com](mailto:hi@sentence-labs.com)

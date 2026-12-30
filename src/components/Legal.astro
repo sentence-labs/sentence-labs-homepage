@@ -1,0 +1,18 @@
+---
+import { COMPANY } from '../lib/company';
+---
+<footer>
+  <p class="name">© 2026 {COMPANY.legalName}</p>
+  <dl>
+    <div><dt>Registered office</dt><dd>{COMPANY.street}, {COMPANY.city} {COMPANY.postcode}, {COMPANY.region}, India</dd></div>
+    <div><dt>CIN</dt><dd>{COMPANY.cin}</dd></div>
+    <div><dt>Email</dt><dd><a class="link" href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+  </dl>
+</footer>
+<style>
+  footer { display: grid; grid-template-columns: 1fr 2fr; gap: 20px 40px; padding: 28px var(--gutter) calc(32px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--soft); }
+  .name { color: var(--ink); }
+  dl { display: grid; grid-template-columns: 1.7fr 1.2fr 1fr; gap: 16px 32px; }
+  dd { color: var(--ink); overflow-wrap: anywhere; }
+  @media (max-width: 900px) { footer, dl { grid-template-columns: 1fr; } }
+</style>
