@@ -19,6 +19,7 @@ const alt = 'The Sentence Labs logo. Below it: Software that starts as a sentenc
       // Before the first paint: hold the page back for the opening. If anything fails, it shows itself.
       if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && document.visibilityState === 'visible') {
         document.documentElement.classList.add('intro');
+        history.scrollRestoration = 'manual'; // a reload halfway down would put the header out of reach
         setTimeout(function () { document.documentElement.classList.remove('intro', 'intro-set'); }, 8000);
       }
     </script>}
