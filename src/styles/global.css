@@ -47,3 +47,17 @@ img, video, svg { display: block; max-width: 100%; }
 @keyframes lit { from { opacity: 0; } }
 @keyframes land { from { opacity: 0; transform: translateY(-150px); } 55% { opacity: 1; transform: translateY(0) scale(1.1, 0.88); } }
 @keyframes nod { 0%, 82%, 100% { transform: none; } 88% { transform: translateY(-2.5px); } }
+
+/* The opening (src/scripts/intro.ts). html.intro holds the page back until its parts are brought in. */
+html.intro { overflow: hidden; scrollbar-gutter: stable; }
+html.intro :is(header, .stage, .strip) :is(h1, nav, .logo, .line), html.intro .strip { opacity: 0; }
+html.intro .mk .stop { opacity: 0; animation: none !important; }
+.mk.landed .stop { animation: none !important; }
+.intro-stage { position: fixed; inset: 0; z-index: 10; pointer-events: none; font-weight: 600; letter-spacing: -0.035em; white-space: pre; font-size: min(12.4vw, 156px); }
+.intro-stage p { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; visibility: hidden; font-size: min(6.5vw, 78px); }
+.intro-stage .intro-to { font-size: inherit; }
+.intro-stage p i { align-self: center; width: 0.19em; height: 0.19em; margin-left: 0.07em; transform: translateY(0.24em); }
+.intro-stage > span, .intro-stage > span > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.intro-stage > span span span { display: block; opacity: 0; }
+.intro-stage i { border-radius: 50%; background: var(--ink); }
+.intro-stage > span > i { opacity: 0; }

@@ -1,14 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 660 590" role="img" aria-label="Sentence Labs">
-  <rect x="-80" y="-80" width="660" height="590" fill="#030303"/>
-  <g fill="#EDEAE3">
-    <rect x="0" y="0" width="292" height="60"/>
-    <rect x="0" y="0" width="60" height="108"/>
-    <rect x="0" y="108" width="200" height="60"/>
-    <rect x="140" y="108" width="60" height="322"/>
-    <rect x="0" y="284" width="60" height="146"/>
-    <rect x="0" y="356" width="200" height="74"/>
-    <rect x="232" y="108" width="60" height="322"/>
-    <rect x="232" y="356" width="176" height="74"/>
-    <circle cx="451" cy="387" r="26"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-81 -118 660 660" role="img" aria-label="Sentence Labs">
+  <path fill="#0a0a0a" d="M-81-118h660v660H-81z"/>
+  <path fill="#edeae3" d="M0 0h292v60H60v48h140v316H0V284h60v80h80V168H0zM232 108h60v256h116v60H232z"/>
+  <circle fill="#edeae3" cx="467" cy="393" r="31"/>
 </svg>

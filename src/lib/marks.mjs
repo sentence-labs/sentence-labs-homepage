@@ -39,7 +39,8 @@ const line = (c, w, i = 0) => [SB, LB].map((d) => `<path class="draw" style="--i
 const stop = (inner) => `<g class="stop">${inner}</g>`;
 
 export const plain = (c = '#edeae3') =>
-  `<path fill="${c}" d="M0 0h292v60H60v48h140v316H0V284h60v80h80V168H0zM232 108h60v256h116v60H232z"/>${stop(`<circle cx="${DOT[0]}" cy="${DOT[1]}" r="31" fill="${c}"/>`)}`;
+  ['M292 30H30V138H170V394H30V284', 'M262 108V394H408'].map((d, i) => `<path class="draw" style="--i:${i * 5}" pathLength="1" d="${d}" fill="none" stroke="${c}" stroke-width="60"/>`).join('')
+  + stop(`<circle cx="${DOT[0]}" cy="${DOT[1]}" r="31" fill="${c}"/>`);
 
 export const noodle = () => {
   const onion = [[92, 24], [198, 38], [36, 88], [120, 144], [176, 214], [164, 322], [82, 386], [256, 178], [268, 300], [326, 398]];
