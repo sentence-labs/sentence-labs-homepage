@@ -11,6 +11,10 @@
     {
       "pattern": "sentence-labs.com",
       "custom_domain": true
+    },
+    {
+      "pattern": "www.sentence-labs.com",
+      "custom_domain": true
     }
   ]
 }
